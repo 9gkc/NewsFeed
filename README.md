@@ -1,43 +1,59 @@
-# Latest News Application 📰
+# NewsFeed — Latest Headlines Reader
 
-> **Live demo:** [Open NewsFeed in your browser](https://9gkc.github.io/NewsFeed/)
+[![Live Demo](https://img.shields.io/badge/Live-Demo-0f766e?style=flat-square)](https://9gkc.github.io/NewsFeed/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow?style=flat-square)](LICENSE)
+[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=flat-square&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
+[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=flat-square&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
+[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=111827)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-<div align="center">
-  <img src="https://img.shields.io/github/last-commit/9gkc/NewsFeed?style=for-the-badge&label=Last%20Update&color=58A6FF" alt="Last Update">
-  <img src="https://img.shields.io/github/stars/9gkc/NewsFeed?style=for-the-badge&color=58A6FF" alt="GitHub Stars">
-  <img src="https://img.shields.io/github/forks/9gkc/NewsFeed?style=for-the-badge&color=58A6FF" alt="GitHub Forks">
-</div>
+> **Live demo:** [https://9gkc.github.io/NewsFeed/](https://9gkc.github.io/NewsFeed/)
 
+## Overview
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/HTML)
-[![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/CSS)
-[![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
+NewsFeed is a lightweight headlines reader built with vanilla HTML, CSS, and JavaScript. It demonstrates secure third-party API integration: the browser fetches headlines from a same-origin `/api/news` endpoint, while the API key stays on the server.
 
-## Overview 🌍
+## Features
 
-This is a simple **Latest News Application** built with vanilla HTML, CSS, and JavaScript. It fetches and displays the latest news headlines from around the world using the NewsAPI. This project demonstrates how to integrate with a third-party API to dynamically load content into a web page. 🚀
+- **Top headlines** — loads current headlines through the `/api/news?pageSize=10` endpoint.
+- **Article cards** — shows author, publication date, image, truncated title, description, and source.
+- **Safe external links** — titles use HTTPS-only URLs and open with `rel="noopener noreferrer"`.
+- **Safe rendering** — article content is created through DOM APIs instead of injecting remote HTML.
+- **Clear states** — loading, empty, and service-error states are announced to assistive technologies.
+- **Retry control** — lets users retry when a request fails.
+- **Responsive design** — works across desktop and mobile screen sizes.
 
-## Features 🌟
+## Tech stack
 
-*   **Fetch Latest News**: Displays current top headlines from a specified country (default: US).
-*   **Dynamic Content Loading**: News articles are fetched and rendered dynamically using JavaScript.
-*   **Article Details**: Each news item includes the author, publication date, an image, a truncated title, a description, and the source.
-*   **External Links**: Clickable titles use HTTPS-only URLs and open with `noopener` protection.
-*   **Responsive Design**: A clean and intuitive user interface that works well on various screen sizes.
-*   **Safe Rendering**: Article content is rendered with DOM APIs rather than injecting remote HTML.
-*   **Clear States**: Loading, empty, and service-error states are announced to assistive technologies.
+- HTML5, CSS3, and JavaScript (ES6+)
+- [NewsAPI](https://newsapi.org/) via a server-side proxy
+- GitHub Pages for static hosting
 
-## How to Run Locally 💻
+## Run locally
 
-Follow these simple steps to get the Latest News Application up and running on your local machine:
+Static hosting alone cannot provide the `/api/news` route, so configure a small server or serverless function that proxies NewsAPI requests and keeps `NEWSAPI_KEY` in a server-side environment variable. Never place the API key in browser JavaScript or commit it to Git.
 
-1.  **Clone the Repository** (Once it's on GitHub):
-    ```bash
-    git clone <repository-url>
-    cd latest-news-application
-    ```
-2.  **Configure a server-side proxy**: `main.js` requests `/api/news?pageSize=10`. Configure that endpoint on your server to call [NewsAPI](https://newsapi.org/) with `NEWSAPI_KEY` kept in a server-side environment variable. Never place the key in browser JavaScript or commit it to Git.
-3.  **Serve the project over HTTP**: Run the static files behind the proxy endpoint. Opening `index.html` directly will show the error state because browsers cannot provide the `/api/news` route without a server.
+```bash
+git clone https://github.com/9gkc/NewsFeed.git
+cd NewsFeed
+python3 -m http.server 8000
+```
 
-The application intentionally shows a clear unavailable state when the proxy is not configured; it does not expose or require an API key in the client.
+Serve the folder behind your proxy and open `http://localhost:8000`. Without the proxy, the app intentionally shows a clear unavailable state instead of exposing or requesting an API key in the client.
+
+## Privacy and limitations
+
+- No account, analytics, or client-side API key is included.
+- Headlines, images, and descriptions belong to their respective publishers.
+- The app only reads headlines; it does not store or republish article content.
+
+## Contributing and security
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before contributing, and follow [SECURITY.md](SECURITY.md) for private vulnerability reports.
+
+## License
+
+Licensed under the [MIT License](LICENSE).
+
+## Contact
+
+Ali Al-Karrar — [LinkedIn](https://linkedin.com/in/9gkc) · [Email](mailto:alkarara70cys@gmail.com)
